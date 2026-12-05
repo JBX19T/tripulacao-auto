@@ -4,6 +4,8 @@ window.TRIP_CONFIG = {
   whatsapp: "244949977550",
   telefones: ["+244 949 977 550", "+244 945 019 973"],
   tiktok: "https://www.tiktok.com/@tripulao.auto",
+  instagram: "https://www.instagram.com/tripulacaoauto/",
+  facebook: "https://www.facebook.com/profile.php?id=61596968471999",
 };
 
 window.TRIP_CARS = [

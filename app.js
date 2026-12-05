@@ -12,7 +12,9 @@
 
   function bindLinks(root = document) {
     $$("[data-wa]", root).forEach((a) => { a.href = wa(a.dataset.wa || "Olá! Vim pelo site da Tripulação Auto.", a.dataset.num); a.target = "_blank"; a.rel = "noopener"; });
-    $$("[data-tiktok]", root).forEach((a) => { a.href = CFG.tiktok; a.target = "_blank"; a.rel = "noopener"; });
+    ["tiktok", "instagram", "facebook"].forEach((k) => {
+      $$(`[data-${k}]`, root).forEach((a) => { if (CFG[k]) { a.href = CFG[k]; a.target = "_blank"; a.rel = "noopener"; } });
+    });
   }
 
   /* ---------- entrada ---------- */
