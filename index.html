@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-PT" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripulação Auto — Comércio geral em Luanda</title>
+<meta name="description" content="Comércio geral em Luanda. Vê o catálogo, fala connosco e marca a visita.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+
+<div class="curtain" id="curtain" aria-hidden="true"><img src="assets/marca/simbolo-branco.png" alt=""></div>
+
+<header class="top" id="top">
+  <a class="brand" href="#inicio" aria-label="Tripulação Auto, início">
+    <img src="assets/marca/simbolo-preto.png" alt="" width="40" height="40">
+    <span>Tripulação<b>Auto</b></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <a href="#catalogo">Catálogo</a>
+    <a href="#como">Como funciona</a>
+    <a href="#vender">Vender</a>
+    <a class="nav-cta" data-wa="Olá! Vim pelo site da Tripulação Auto." href="#">Falar connosco</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main id="inicio">
+
+  <section class="hero">
+    <div class="hero-txt">
+      <p class="kicker rv">Luanda · Comércio geral</p>
+      <h1 class="mask">
+        <span class="ln"><span>O que procuras,</span></span>
+        <span class="ln"><span>nós encontramos.</span></span>
+        <span class="ln dim"><span>Sem rodeios.</span></span>
+      </h1>
+      <p class="lead rv">Somos a ponte entre quem vende e quem compra. Mostramos o bem como ele é, tratamos do preço e acompanhamos a visita.</p>
+      <div class="hero-cta rv">
+        <a class="btn btn-solid" href="#catalogo">Ver viaturas</a>
+        <a class="btn btn-ghost" href="#vender">Quero vender</a>
+      </div>
+    </div>
+
+    <div class="hero-vis rv">
+      <div class="frame" id="heroFrame" aria-live="off"></div>
+      <div class="frame-cap">
+        <span id="heroCap">—</span>
+        <span class="dots" id="heroDots"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Comércio geral</span><span>Luanda</span><span>Tripulação Auto</span><span>Comércio geral</span><span>Luanda</span><span>Tripulação Auto</span>
+      <span>Comércio geral</span><span>Luanda</span><span>Tripulação Auto</span><span>Comércio geral</span><span>Luanda</span><span>Tripulação Auto</span>
+    </div>
+  </div>
+
+  <section class="sec" id="catalogo">
+    <div class="sec-head">
+      <h2 class="rv">Catálogo</h2>
+    </div>
+    <p class="note rv">A primeira imagem de cada artigo é uma ilustração. As fotos seguintes são do artigo real.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="sec dark" id="como">
+    <h2 class="rv">Como funciona</h2>
+    <ol class="steps">
+      <li class="rv"><span class="n">1</span><h3>Escolhes</h3><p>Vês o catálogo e dizes-nos qual te interessa, por WhatsApp.</p></li>
+      <li class="rv"><span class="n">2</span><h3>Visitas</h3><p>Combinamos o dia e o sítio para veres o bem com os teus olhos.</p></li>
+      <li class="rv"><span class="n">3</span><h3>Negociamos</h3><p>Falamos com o vendedor e ajudamos a chegar a um preço justo para os dois lados.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec sell" id="vender">
+    <div class="sell-txt">
+      <h2 class="rv">Tens algo para vender?</h2>
+      <p class="rv">Conta-nos o essencial e voltamos a falar contigo pelo WhatsApp. Se tiveres fotos, envia-as na conversa.</p>
+    </div>
+    <form class="form rv" id="sellForm">
+      <label>O teu nome<input name="nome" required autocomplete="name"></label>
+      <label>O que queres vender<input name="tipo" required placeholder="Ex.: um carro, uma máquina, um telemóvel"></label>
+      <label>Detalhes
+        <textarea name="det" rows="4" placeholder="Marca, modelo, estado, onde está, preço que pedes" required></textarea>
+      </label>
+      <button class="btn btn-solid" type="submit">Enviar por WhatsApp</button>
+    </form>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-main">
+    <div class="foot-brand"><img src="assets/marca/simbolo-branco.png" alt="" width="56" height="56"><span>Tripulação Auto</span></div>
+    <div class="foot-links">
+            <a data-tiktok href="#">TikTok @tripulao.auto</a>
+      <a data-wa="Olá! Vim pelo site da Tripulação Auto." data-num="244949977550" href="#">WhatsApp 949 977 550</a>
+      <a data-wa="Olá! Vim pelo site da Tripulação Auto." data-num="244945019973" href="#">WhatsApp 945 019 973</a>
+    </div>
+  </div>
+  <p class="foot-small">A Tripulação Auto atua como intermediária entre vendedores e compradores. Preços e disponibilidade sujeitos a confirmação. © <span id="year"></span></p>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-model" hidden>
+  <div class="m-box">
+    <button class="m-close" id="m-close" aria-label="Fechar">×</button>
+    <div class="m-stage">
+      <div class="m-img" id="m-img">
+        <img id="mainimg" alt="">
+        <span class="m-tag" id="m-tag">Imagem ilustrativa</span>
+        <button class="m-nav prev" id="m-prev" aria-label="Foto anterior">‹</button>
+        <button class="m-nav next" id="m-next" aria-label="Foto seguinte">›</button>
+        <span class="m-count" id="m-count"></span>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="m-info">
+      <p class="kicker" id="m-brand"></p>
+      <h3 id="m-model"></h3>
+      <div class="m-price" id="m-price"></div>
+      <p class="m-loc" id="m-loc"></p>
+      <p class="m-dest" id="m-destaque"></p>
+      <ul class="specs" id="m-specs"></ul>
+      <a class="btn btn-solid" id="m-wa" href="#">Marcar visita no WhatsApp</a>
+      <a class="m-alt" id="m-wa2" href="#"></a>
+    </div>
+  </div>
+</div>
+
+<script src="cars.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
