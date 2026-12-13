@@ -6,6 +6,8 @@
   const dots = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   const fmt = (n) => dots(n) + " Kz";
   const showroom = (c) => `assets/showroom/${c.showroom}.jpg`;
+  const ilus = (c) => !c.capaReal; // capa real = foto verdadeira, sem etiqueta «ilustrativa»
+  const capaAlt = (c) => (ilus(c) ? `${name(c)}, imagem ilustrativa` : `${name(c)}, foto de capa`);
   const photo = (c, i) => `assets/carros/${c.pasta}/${i}.jpg`;
   const name = (c) => `${c.marca} ${c.modelo}`;
   const wa = (msg, num) => `https://wa.me/${(num || CFG.whatsapp || "").replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`;
@@ -53,7 +55,7 @@
 
   /* ---------- herói: showroom a rodar ---------- */
   const frame = $("#heroFrame"), cap = $("#heroCap"), dotsEl = $("#heroDots");
-  frame.innerHTML = CARS.map((c, i) => `<img src="${showroom(c)}" alt="${name(c)}, imagem ilustrativa" ${i ? 'loading="lazy"' : ""}>`).join("");
+  frame.innerHTML = CARS.map((c, i) => `<img src="${showroom(c)}" alt="${capaAlt(c)}" ${i ? 'loading="lazy"' : ""}>`).join("");
   dotsEl.innerHTML = CARS.map(() => "<i></i>").join("");
   let hi = -1, timer;
   function hero(i) {
@@ -94,9 +96,9 @@
     grid.innerHTML = CARS.map((c, i) => `
       <article class="card rv" style="--d:${(i % 3) * .08}s" data-open="${c.id}">
         <div class="ph" role="button" tabindex="0" aria-label="Ver fotos de ${name(c)}">
-          <img class="show" src="${showroom(c)}" alt="${name(c)}, imagem ilustrativa" loading="lazy">
+          <img class="show" src="${showroom(c)}" alt="${capaAlt(c)}" loading="lazy">
           <img class="real" src="${photo(c, 1)}" alt="${name(c)} em ${c.local}" loading="lazy">
-          <span class="tag i">Imagem ilustrativa</span><span class="tag r">Foto real</span>
+          <span class="tag i">${ilus(c) ? "Imagem ilustrativa" : "Foto real"}</span><span class="tag r">Foto real</span>
           <span class="view">Ver ${c.fotos + 1} imagens</span>
         </div>
         <div class="bd">
@@ -119,11 +121,11 @@
     const list = slides(cur);
     const go = () => {
       mainimg.src = list[idx];
-      mainimg.alt = idx === 0 ? `${name(cur)}, imagem ilustrativa` : `${name(cur)}, foto ${idx} de ${cur.fotos}`;
+      mainimg.alt = idx === 0 ? capaAlt(cur) : `${name(cur)}, foto ${idx} de ${cur.fotos}`;
       mainimg.classList.remove("swap");
     };
     if (first || reduce) go(); else { mainimg.classList.add("swap"); setTimeout(go, 180); }
-    $("#m-tag").hidden = idx !== 0;
+    $("#m-tag").hidden = idx !== 0 || !ilus(cur);
     $("#m-count").textContent = `${idx + 1} / ${list.length}`;
     $$("#thumbs button").forEach((b) => b.classList.toggle("on", +b.dataset.i === idx));
     const tb = $("#thumbs"), on = $("#thumbs button.on");
