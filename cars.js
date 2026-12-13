@@ -11,7 +11,7 @@ window.TRIP_CONFIG = {
 window.TRIP_CARS = [
   {
     id: "nissan-patrol-nismo", tipo: "carro", marca: "Nissan", modelo: "Patrol V8 · Kit Nismo", preco: 42000000,
-    local: "Camama", pasta: "patrol", showroom: "patrol", capaReal: true, fotos: 7,
+    local: "Camama", pasta: "patrol", showroom: "patrol", fotos: 8,
     resumo: "Automático · Gasolina · V8 5.6L · 13.224 km",
     destaque: "SUV V8 personalizado, com ecrãs traseiros e luzes no teto.",
     detalhes: ["Motor V8 5.6L", "Gasolina", "Caixa automática", "13.224 km", "Série AF", "Ar condicionado gelado",
